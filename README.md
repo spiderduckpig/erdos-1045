@@ -2,7 +2,7 @@
 
 **Brian Yu · 26 December 2026 · Geometric Lean update**
 
-[Proof guide](proof/README.md) · [Exact value rule](proof/ROOT.md) · [Numerical evaluator](proof/maximum.py) · [Lean proof of the value formula](lean/Solution.lean) · [Verification record](proof/proof-2106.log)
+[**Read the paper (PDF)**](paper/Erdos1045.pdf) · [LaTeX source](paper/) · [Proof guide](proof/README.md) · [Exact value rule](proof/ROOT.md) · [Numerical evaluator](proof/maximum.py) · [Lean proof of the value formula](lean/Solution.lean) · [Verification record](proof/proof-2106.log)
 
 This is a proposed solution to [Erdős problem 1045](https://www.erdosproblems.com/1045). The geometric proof is computer-assisted. The manuscript has not been peer reviewed. **Lean formalization is in progress.**
 
