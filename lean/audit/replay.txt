@@ -1,0 +1,35 @@
+Sat Dec 26 20:49:00 UTC 2026
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Build completed successfully (3198 jobs).
+	Command being timed: "lake build Challenge Solution"
+	Exit status: 0
+The value theorem has the reference type.
+Inspected 75 project dependencies of the formula.
+'Erdos1045.erdos_1045' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.distance_product_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.answer_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.answer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.winner_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.winners_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.accepted_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.reader_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.Reader.card_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.Reader.card_partials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Barrier.exists_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.barrierValuePoly_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.barrierValuePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.barrierValuePoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.M_minpoly_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.exists_optimal_numberField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Gap.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.grid_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.M_eq_explicitValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.explicitValue_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.erdos_1045' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "lake env leanchecker -v Solution"
+	Exit status: 0
+	Command being timed: "lake env leanchecker --fresh -v Solution"
+	Exit status: 0
+AUDIT_OK
+Sat Dec 26 20:56:28 UTC 2026
