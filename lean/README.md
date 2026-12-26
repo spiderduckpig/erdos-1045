@@ -1,6 +1,6 @@
 # The maximum ordered product at diameter two
 
-This is a standalone snapshot of the exact value result for [Erdős problem 1045](https://www.erdosproblems.com/1045). It includes the Lean proof and instructions for replay. The separate conjecture about the geometry of all maximizing sets remains outside this package.
+This is a standalone snapshot of the exact value result for [Erdős problem 1045](https://www.erdosproblems.com/1045). It includes the Lean proof and instructions for replay. The [geometric results](#geometric-results) include complete proofs in the odd and large even ranges, together with finite cases and the matching theorem.
 
 For n points in the complex plane all at pairwise distance at most two, let Δ be the product of the distances over **ordered** pairs of distinct indices. The theorem gives a finite prescription depending on n alone. It also returns a nonempty finite set of maximizing configurations. Its list of outputs need not exhaust all optimizers.
 
@@ -26,6 +26,29 @@ lake env leanchecker --fresh -v Solution
 ```
 
 In the recorded replay the mathlib cache was already in place. The local project build started empty. Both kernel checks passed. The audit checks the type of the value theorem against the target, independently expands the mathematical definitions, and inspects project definitions used in the right side. It rejects references to the original objective, supremum and optimizer predicates there. The printed axiom lists contain only propositional extensionality, classical choice and quotient soundness. A concise transcript is in [audit/replay.txt](audit/replay.txt).
+
+## Geometric results
+
+All names below are in the `Erdos1045` namespace. The geometry is proved directly from the diameter condition and the product objective. The algebraic value proof can be built on its own.
+
+| Range | Result | Entry point |
+| --- | --- | --- |
+| Odd orders from 3 | Exact maximum, equality precisely at regular polygons, and the odd limit | [OddSolution](Diameter/OddSolution.lean) |
+| 4 and 6 | Exact maximum and an attaining configuration | [SmallFour](Diameter/SmallFour.lean) and [SmallSix](Diameter/SmallSix.lean) |
+| 16 | Exact value at the isolated root, log bounds, and classification | [SecantFinal16](Diameter/SecantFinal16.lean) |
+| Every even order from 16 | Unique perfect matching of diameter pairs at every optimum | [ConeMatchEven](Diameter/ConeMatchEven.lean) |
+| Every even order from 128 | Exact value from a unique solution of the chart equations | [FrozenValue](Diameter/FrozenValue.lean) |
+| Every even order from 128 | Uniqueness up to isometry and relabeling, diameter graph and symmetries | [AlgebraFinal](Diameter/AlgebraFinal.lean) |
+| Every even order from 128 | One bounded-degree field containing the normalized representative and all squared distances of all optima | [AlgebraCommonField](Diameter/AlgebraCommonField.lean) |
+
+To check these results, run the following in the same environment after the cache setup above. Some finite comparisons require substantial time and memory. Build with limited concurrency on machines with little memory.
+
+```text
+lake build Solution Diameter.Results Diameter.AlgebraFinal Diameter.AlgebraCommonField Diameter.ConeMatchEven Diameter.SecantFinal16 Diameter.FrozenValue Diameter.DecodeField
+lake env lean --run audit/Geometry.lean
+```
+
+The [combined audit](audit/Geometry.lean) checks the value theorem and prints the geometric statements and their dependencies. The [transcript](audit/geometry.txt) has 55 axiom reports. The only axioms reported are propositional extensionality, classical choice and quotient soundness. The bounds on the parameters of the large-order theorem and the assumptions of the intermediate results are part of the printed types. For the exact graph convention, see `Word.ThreeLeaf` and `extremal_diameter_pattern` in [Results](Diameter/Results.lean).
 
 ## Scope and context
 

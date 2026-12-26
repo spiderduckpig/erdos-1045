@@ -1,6 +1,6 @@
 # The maximum distance product for a planar set of diameter two
 
-**Brian Yu · 26 December 2026 · First public draft**
+**Brian Yu · 26 December 2026 · Geometric Lean update**
 
 [Proof guide](proof/README.md) · [Exact value rule](proof/ROOT.md) · [Numerical evaluator](proof/maximum.py) · [Lean proof of the value formula](lean/Solution.lean) · [Verification record](proof/proof-2106.log)
 
@@ -36,6 +36,7 @@ The proposed contribution is the all-order geometric argument, particularly the 
 
 - The [mathematical draft](proof/README.md) includes the analytic reductions, the finite data and all 17 numerical verification programs. All 17 passed a clean replay with the [37 required file hashes](proof/proof-2106.tsv) checked before and after. This tests the certificates. The reductions and their correspondence with the programs remain open to scrutiny.
 - The [Lean value theorem](lean/README.md) proves a separate finite algebraic prescription for every $n$ and constructs a nonempty finite set of optimizers. It passed a clean build and two kernel replays. It does not establish uniqueness.
-- The geometric formalization has reached all odd orders and all even orders from 128, including uniqueness in that range. The intermediate even cases are still being assembled. The first release includes the standalone value proof. The geometric Lean sources will follow as they pass integrated checks.
+- The [geometric Lean results](lean/README.md#geometric-results) now include the exact value and classification for every odd order $n\ge3$, for $n=16$ and for **every even order $n\ge128$**. In particular, Lean proves the uniqueness and the three-leaf structure in the large even range. At 4 and 6 there are direct proofs of the maximum. At every even order from 16 onward, every maximizer has a unique perfect matching of diameter pairs.
+- The geometric proof for even orders 8 through 14 and 18 through 126 remains in progress. The [combined audit](lean/audit/geometry.txt) gives the statements and axiom checks for the included results.
 
 Independent checks, especially of the finite comparisons and the transitions between ranges, are welcome.

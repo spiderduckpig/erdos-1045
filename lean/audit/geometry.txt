@@ -1,0 +1,156 @@
+The value theorem has the reference type.
+Inspected 75 project dependencies of the formula.
+def Erdos1045.erdos_1045.answer : ℕ → ℝ :=
+fun n => Erdos1045.Decode.answer n
+def Erdos1045.Decode.answer : ℕ → ℝ :=
+fun n => if h : (Erdos1045.Decode.accepted n).Nonempty then (Erdos1045.Decode.accepted n).sup' h fun x => x none else 0
+def Erdos1045.Decode.reader : (n : ℕ) → Erdos1045.Decode.Reader (Erdos1045.Penalty.Index n) :=
+fun n => { pol := Erdos1045.Barrier.readout, nz := ⋯ }
+def Erdos1045.Decode.degreeBound : ℕ → ℕ :=
+fun n => (2 * (n * (n - 1)) + 1) ^ (2 * n + 2)
+'Erdos1045.erdos_1045' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.distance_product_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.answer_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.answer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.winner_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.winners_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.accepted_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.reader_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.Reader.card_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Decode.Reader.card_partials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Barrier.exists_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.barrierValuePoly_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.barrierValuePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.barrierValuePoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.M_minpoly_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.exists_optimal_numberField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Gap.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.grid_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.M_eq_explicitValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.explicitValue_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos1045.Word.ThreeLeaf : {n : ℕ} → (Fin n → ℂ) → ℕ → ℕ → ℕ → Prop :=
+fun {n} z p q r =>
+  0 < p ∧
+    0 < q ∧
+      0 < r ∧
+        p + q + r + 3 = n ∧
+          ∃ e,
+            ∀ (i j : Fin n),
+              ‖z (e i) - z (e j)‖ = 2 ↔
+                Word.cycleNext (p + q + r) p (p + q) ↑i = ↑j ∨ Word.cycleNext (p + q + r) p (p + q) ↑j = ↑i
+def Erdos1045.Word.width : ℕ → ℕ :=
+fun m => (m + 1) / 3
+Erdos1045.Word.graph_large {m : ℕ} [NeZero m] {x : Fin (2 * m) → ℂ} (hn : 128 ≤ 2 * m) (hx : Optimal x) :
+  Word.ThreeLeaf x (2 * Word.width m - 1) (2 * (m - 2 * Word.width m) - 1) (2 * Word.width m - 1)
+Erdos1045.Word.contacts_balanced_large {m : ℕ} [NeZero m] {x : Fin (2 * m) → ℂ} (hn : 128 ≤ 2 * m)
+  (ho : BoundaryOrder x) (hx : Optimal x) : ∃! s, Word.Balanced s ∧ Word.Contacts s x
+Erdos1045.saturation_local {n : ℕ} {z : Fin n → ℂ} (hn : 3 ≤ n) (hf : Feasible z)
+  (hlocal : IsLocalMaxOn Δ {w | Feasible w} z) :
+  (diameterEdges z).card = n ∧
+    (diameterGraph z).Connected ∧
+      OddCycleWithLeaves (diameterGraph z) ∧ ∃! μ, Equilibrium z μ ∧ ∀ (i j : Fin n), 0 < μ i j ↔ ‖z i - z j‖ = 2
+Erdos1045.Optimal.saturation_theorem {n : ℕ} {z : Fin n → ℂ} (hz : Optimal z) (hn : 3 ≤ n) :
+  (diameterEdges z).card = n ∧
+    (diameterGraph z).Connected ∧
+      OddCycleWithLeaves (diameterGraph z) ∧ ∃! μ, Equilibrium z μ ∧ ∀ (i j : Fin n), 0 < μ i j ↔ ‖z i - z j‖ = 2
+Erdos1045.optimal_iff_oddRegular {n : ℕ} {z : Fin n → ℂ} (hn : 3 ≤ n) (hodd : Odd n) :
+  Optimal z ↔ ∃ u v σ, ‖u‖ = 1 ∧ ∀ (i : Fin n), z i = u * oddRegular n (σ i) + v
+Erdos1045.erdos_1045.variants.even (n : ℕ) (hn : 4 ≤ n) (heven : Even n) : ↑n ^ n < M n
+Erdos1045.M_six : M 6 = 2 ^ 33 * (2 - √3) ^ 9
+'Erdos1045.erdos_1045' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.erdos_1045.variants.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.erdos_1045.variants.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.erdos_1045.variants.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.optimal_iff_oddRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.saturation_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.M_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Word.graph_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Word.canonical_order_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Word.contacts_balanced_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Word.motion_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Cone.contacts_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Box.Green.sign_test_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Grouped.readout_interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.extremal_diameter_pattern {m : ℕ} (hn : 64 ≤ m) {x : Fin (2 * m) → ℂ} (hx : Optimal x) :
+  have w := (m + 1) / 3;
+  Word.ThreeLeaf x (2 * w - 1) (2 * (m - 2 * w) - 1) (2 * w - 1)
+def Erdos1045.Word.cycleNext : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun h p q k => if k + 1 < h then k + 1 else if k ≤ h then 0 else if k = h + 1 then p else q
+'Erdos1045.extremal_diameter_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Erdos1045.Word.Description {m : ℕ} [NeZero m] (z : Fin (2 * m) → ℂ) : Prop
+number of parameters: 3
+fields:
+  Erdos1045.Word.Description.realization : Word.Realization (Word.canonical m) z
+  Erdos1045.Word.Description.optimal : Optimal z
+  Erdos1045.Word.Description.value : M (2 * m) = Δ z
+  Erdos1045.Word.Description.unique : ∀ (x : Fin (2 * m) → ℂ), Optimal x ↔ ∃ e, Word.Motion (x ∘ ⇑e) z
+  Erdos1045.Word.Description.graph : Word.ThreeLeaf z (2 * Word.width m - 1) (2 * (m - 2 * Word.width m) - 1)
+      (2 * Word.width m - 1)
+  Erdos1045.Word.Description.reflection : Word.Reflection z
+  Erdos1045.Word.Description.reversal : ∀ (i : Fin (2 * m)), z (-i) = (starRingEnd ℂ) (z i)
+  Erdos1045.Word.Description.rotation : 3 ∣ m → Word.ThirdTurn z
+  Erdos1045.Word.Description.shift : 3 ∣ m →
+      ∀ (i : Fin (2 * m)), z (i + Word.third m) = regular (2 * m) (Word.third m) * z i
+constructor:
+  Erdos1045.Word.Description.mk {m : ℕ} [NeZero m] {z : Fin (2 * m) → ℂ}
+    (realization : Word.Realization (Word.canonical m) z) (optimal : Optimal z) (value : M (2 * m) = Δ z)
+    (unique : ∀ (x : Fin (2 * m) → ℂ), Optimal x ↔ ∃ e, Word.Motion (x ∘ ⇑e) z)
+    (graph : Word.ThreeLeaf z (2 * Word.width m - 1) (2 * (m - 2 * Word.width m) - 1) (2 * Word.width m - 1))
+    (reflection : Word.Reflection z) (reversal : ∀ (i : Fin (2 * m)), z (-i) = (starRingEnd ℂ) (z i))
+    (rotation : 3 ∣ m → Word.ThirdTurn z)
+    (shift : 3 ∣ m → ∀ (i : Fin (2 * m)), z (i + Word.third m) = regular (2 * m) (Word.third m) * z i) :
+    Word.Description z
+Erdos1045.Secant.Order16.result : Word.Description (Stationary.points Stationary.Order16.root)
+Erdos1045.Secant.Order16.classification (z : Fin 16 → ℂ) :
+  Optimal z ↔ ∃ e, Word.Motion (z ∘ ⇑e) (Stationary.points Stationary.Order16.root)
+Erdos1045.Secant.Order16.exact_value :
+  M 16 = ∏ i, ∏ j < i, ‖Stationary.points Stationary.Order16.root i - Stationary.points Stationary.Order16.root j‖ ^ 2
+Erdos1045.Secant.Order16.log_bounds :
+  ↑(GridTrial.target 16) < Real.log (M 16 / 16 ^ 16) ∧ Real.log (M 16 / 16 ^ 16) < ↑(GridTrial.target 16) + 1 / 10 ^ 20
+'Erdos1045.Cone.Plain.localizes_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Secant.Order16.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Secant.Order16.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Secant.Order16.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1045.Secant.Order16.log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Optimal.perfect_matching {n : ℕ} {z : Fin n → ℂ} (hz : Optimal z) (hn : 16 ≤ n) (he : Even n) :
+  ∃! u, Function.Involutive u ∧ ∀ (i : Fin n), ‖z i - z (u i)‖ = 2
+'Erdos1045.Optimal.perfect_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Cone.contacts_even {m : ℕ} [NeZero m] {x : Fin (2 * m) → ℂ} (hn : 16 ≤ 2 * m) (ho : BoundaryOrder x)
+  (hz : Optimal x) : ∃! s, Word.Anti s ∧ Word.Contacts s x
+'Erdos1045.Cone.contacts_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Word.description_large {m : ℕ} [NeZero m] (hn : 128 ≤ 2 * m) : ∃! z, Word.Description z
+'Erdos1045.Word.description_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Word.classification_large {m : ℕ} [NeZero m] (hn : 128 ≤ 2 * m) : ∃! z, Word.Description z ∧ LargeOrbit z
+'Erdos1045.Word.classification_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.even_large {n : ℕ} (hn : 128 ≤ n) (he : Even n) : ∃ z, LargeOrbit z
+'Erdos1045.even_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.even_large_contacts {n : ℕ} (hn : 128 ≤ n) (he : Even n) {x : Fin n → ℂ} (hx : Optimal x) : LargeContacts x
+'Erdos1045.even_large_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.even_large_congruent {n : ℕ} (hn : 128 ≤ n) (he : Even n) {x y : Fin n → ℂ} (hx : Optimal x)
+  (hy : Optimal y) : ∃ e, Word.Motion (x ∘ ⇑e) y
+'Erdos1045.even_large_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.even_large_symmetry {n : ℕ} (hn : 128 ≤ n) (he : Even n) {x : Fin n → ℂ} (hx : Optimal x) :
+  Nat.card { p // Word.SameDistances x (x ∘ ⇑p) } = if 6 ∣ n then 6 else 2
+'Erdos1045.even_large_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Frozen.value_large {m : ℕ} [NeZero m] (hn : 128 ≤ 2 * m) : M (2 * m) = Frozen.chartValue m
+'Erdos1045.Frozen.value_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Frozen.unique_root {m : ℕ} [NeZero m] (hn : 128 ≤ 2 * m) : ∃! p, Frozen.equations m p
+'Erdos1045.Frozen.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Frozen.root_optimal {m : ℕ} [NeZero m] (hn : 128 ≤ 2 * m) {p : Frozen.Parameters m}
+  (hp : Frozen.equations m p) : Optimal (Frozen.evaluated (Word.canonical m) p.1 p.2)
+'Erdos1045.Frozen.root_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Word.commonField_large {m : ℕ} [NeZero m] (hn : 128 ≤ 2 * m) :
+  ∃ z K,
+    Word.Description z ∧
+      FiniteDimensional ℚ ↥K ∧
+        Module.finrank ℚ ↥K ≤ Grouped.degreeBound (2 * m) ∧
+          M (2 * m) ∈ K ∧
+            (∀ (i : Fin (2 * m)), (z i).re ∈ K ∧ (z i).im ∈ K) ∧
+              ∀ ⦃y : Fin (2 * m) → ℂ⦄, Optimal y → ∀ (i j : Fin (2 * m)), ‖y i - y j‖ ^ 2 ∈ K
+'Erdos1045.Word.commonField_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Decode.GroupedReader.value (n : ℕ) : M n = Decode.GroupedReader.answer n
+'Erdos1045.Decode.GroupedReader.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1045.Decode.Reader.field_bound {ι : Type} [Fintype ι] (R : Decode.Reader ι) {d : ℕ} (hd : R.Bounded d)
+  {is : List ι} {xs : List ℝ} (hx : xs ∈ R.partials is) : Module.finrank ℚ ↥(Decode.tupleField xs) ≤ d
+'Erdos1045.Decode.Reader.field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
